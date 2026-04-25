@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - Inventory</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { background: #f4f4f9; }
+        .badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .low { background: #fdecea; color: #c62828; }
+        .ok { background: #e8f5e9; color: #2e7d32; }
+        .alert-box { background: #fdecea; color: #c62828; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; color: #d32f2f; text-decoration: none; font-size: 14px; }
+        .nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Blood Inventory</h1>
+    <p class="subtitle">Current stock levels. Low means under 5 units.</p>
+    <div class="nav">
+        <a href="index.html">Register Donor</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="request.html">Request Blood</a>
+    </div>
+
+    <div class="alert-box">Warning: B+ and AB+ are critically low. Emergency alert sent!</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Blood Group</th>
+                <th>Units Available</th>
+                <th>Last Updated</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="inventoryTable">
+            <tr><td>A+</td><td>10</td><td>2025-06-01</td><td><span class="badge ok">OK</span></td></tr>
+            <tr><td>A-</td><td>5</td><td>2025-06-01</td><td><span class="badge ok">OK</span></td></tr>
+            <tr><td>B+</td><td>3</td><td>2025-05-30</td><td><span class="badge low">Low</span></td></tr>
+            <tr><td>O+</td><td>8</td><td>2025-06-02</td><td><span class="badge ok">OK</span></td></tr>
+            <tr><td>AB+</td><td>1</td><td>2025-05-28</td><td><span class="badge low">Low</span></td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

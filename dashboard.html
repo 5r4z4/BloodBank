@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stats { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .stat-card { background: #fff3f3; border-left: 4px solid #d32f2f; padding: 15px 20px; border-radius: 6px; flex: 1; min-width: 120px; }
+        .stat-card h3 { margin: 0; font-size: 28px; color: #d32f2f; }
+        .stat-card p { margin: 5px 0 0; color: #666; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { background: #f4f4f9; color: #333; }
+        .badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .low { background: #fdecea; color: #c62828; }
+        .ok { background: #e8f5e9; color: #2e7d32; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; color: #d32f2f; text-decoration: none; font-size: 14px; }
+        .nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Overview of blood bank inventory and donors.</p>
+    <div class="nav">
+        <a href="index.html">Register Donor</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="request.html">Request Blood</a>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>5</h3>
+            <p>Total Donors</p>
+        </div>
+        <div class="stat-card">
+            <h3>3</h3>
+            <p>Blood Types Available</p>
+        </div>
+        <div class="stat-card">
+            <h3>2</h3>
+            <p>Pending Requests</p>
+        </div>
+    </div>
+
+    <h2 style="font-size:16px; margin-bottom:10px;">Inventory Summary</h2>
+    <table>
+        <thead>
+            <tr><th>Blood Group</th><th>Units Available</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>A+</td><td>10</td><td><span class="badge ok">OK</span></td></tr>
+            <tr><td>B+</td><td>3</td><td><span class="badge low">Low</span></td></tr>
+            <tr><td>O+</td><td>8</td><td><span class="badge ok">OK</span></td></tr>
+            <tr><td>AB+</td><td>1</td><td><span class="badge low">Low</span></td></tr>
+            <tr><td>A-</td><td>5</td><td><span class="badge ok">OK</span></td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

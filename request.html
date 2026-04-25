@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank - Request Blood</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; color: #d32f2f; text-decoration: none; font-size: 14px; }
+        .nav a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { background: #f4f4f9; }
+        .badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .pending { background: #fff8e1; color: #f57f17; }
+        .approved { background: #e8f5e9; color: #2e7d32; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Request Blood</h1>
+    <p class="subtitle">Submit a blood request for a patient.</p>
+    <div class="nav">
+        <a href="index.html">Register Donor</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="inventory.html">Inventory</a>
+    </div>
+
+    <form id="requestForm">
+        <div class="form-group">
+            <label for="patientName">Patient Name:</label>
+            <input type="text" id="patientName" required>
+        </div>
+        <div class="form-group">
+            <label for="hospital">Hospital Name:</label>
+            <input type="text" id="hospital" required>
+        </div>
+        <div class="form-group">
+            <label for="reqBloodGroup">Blood Group Needed:</label>
+            <select id="reqBloodGroup" required>
+                <option value="">Select...</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="O+">O+</option>
+                <option value="AB+">AB+</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="units">Units Needed:</label>
+            <input type="number" id="units" min="1" max="10" required>
+        </div>
+        <button type="submit">Submit Request</button>
+    </form>
+
+    <div id="alertMessage" class="hidden"></div>
+
+    <h2 style="font-size:16px; margin-top:30px; margin-bottom:5px;">Recent Requests</h2>
+    <table>
+        <thead>
+            <tr><th>Patient</th><th>Hospital</th><th>Blood Group</th><th>Units</th><th>Status</th></tr>
+        </thead>
+        <tbody id="requestTable">
+            <tr><td>Rahim</td><td>DMCH</td><td>B+</td><td>2</td><td><span class="badge pending">Pending</span></td></tr>
+            <tr><td>Karim</td><td>Square Hospital</td><td>O+</td><td>1</td><td><span class="badge approved">Approved</span></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+document.getElementById('requestForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const patient = document.getElementById('patientName').value;
+    const hospital = document.getElementById('hospital').value;
+    const blood = document.getElementById('reqBloodGroup').value;
+    const units = document.getElementById('units').value;
+
+    // Add to table
+    const table = document.getElementById('requestTable');
+    const row = table.insertRow(0);
+    row.innerHTML = `<td>${patient}</td><td>${hospital}</td><td>${blood}</td><td>${units}</td><td><span class="badge pending">Pending</span></td>`;
+
+    // Show message
+    const alertBox = document.getElementById('alertMessage');
+    alertBox.textContent = `Request submitted for ${patient} (${blood} - ${units} units).`;
+    alertBox.classList.remove('hidden');
+
+    document.getElementById('requestForm').reset();
+});
+</script>
+</body>
+</html>
